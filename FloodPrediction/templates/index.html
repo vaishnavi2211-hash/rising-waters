@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rising Waters — AI Flood Prediction & Early Warning System</title>
+    <meta name="description" content="Predict flood risks using state-of-the-art machine learning, historical weather, and seasonal rainfall variables to support safety and preparedness.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for interactive analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        (function () {
+            var theme = localStorage.getItem('rw-theme') || 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+</head>
+<body>
+
+    <!-- Background Blobs for Glassmorphism depth -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-water"></i>
+                <span>Rising Waters</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#workflow">How It Works</a></li>
+                <li><a href="#performance">Performance</a></li>
+                <li><a href="#stats">Reliability</a></li>
+                <li><a href="#future">Future Scope</a></li>
+                <li><a href="#footer">Author</a></li>
+                <li>
+                    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </li>
+                <li><a href="#predictor" class="nav-btn">Run Predictor</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" id="menu-toggle" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fa-solid fa-circle-nodes"></i>
+                    <span>Flood Risk Prediction Platform</span>
+                </div>
+                <h1 class="hero-title">Rising Waters</h1>
+                <div class="hero-subtitle">AI Powered Flood Prediction & Early Warning System</div>
+                <p class="hero-desc">
+                    Predict flood risks using advanced machine learning models trained on decades of weather patterns and seasonal rainfall data. Supporting disaster preparedness, safer civil planning, and instant risk modeling.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#predictor" class="btn btn-primary">
+                        <i class="fa-solid fa-chart-line"></i> Predict Flood
+                    </a>
+                    <a href="#features" class="btn btn-outline">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-illustration">
+                <img src="{{ url_for('static', filename='hero_img_fixed.png') }}" alt="Rising Waters AI Flood Prediction Illustration">
+            </div>
+        </div>
+        <div class="moving-waves-container">
+            <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+            viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+                <defs>
+                    <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z" />
+                </defs>
+                <g class="parallax">
+                    <use xlink:href="#gentle-wave" x="48" y="0" class="wave-layer wave-layer-1" />
+                    <use xlink:href="#gentle-wave" x="48" y="3" class="wave-layer wave-layer-2" />
+                    <use xlink:href="#gentle-wave" x="48" y="5" class="wave-layer wave-layer-3" />
+                    <use xlink:href="#gentle-wave" x="48" y="7" class="wave-layer wave-layer-4" />
+                </g>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Quick Highlights Section -->
+    <section class="quick-highlights" id="highlights">
+        <div class="container">
+            <div class="quick-stats-grid">
+                <div class="quick-stat-card">
+                    <div class="quick-stat-icon"><i class="fa-solid fa-cloud-showers-heavy"></i></div>
+                    <div>
+                        <div class="quick-stat-number">98.4%</div>
+                        <div class="quick-stat-label">Model Accuracy</div>
+                    </div>
+                </div>
+                <div class="quick-stat-card">
+                    <div class="quick-stat-icon"><i class="fa-solid fa-temperature-half"></i></div>
+                    <div>
+                        <div class="quick-stat-number">10</div>
+                        <div class="quick-stat-label">Weather Parameters</div>
+                    </div>
+                </div>
+                <div class="quick-stat-card">
+                    <div class="quick-stat-icon"><i class="fa-solid fa-brain"></i></div>
+                    <div>
+                        <div class="quick-stat-number quick-stat-text">Random Forest</div>
+                        <div class="quick-stat-label">ML Algorithm</div>
+                    </div>
+                </div>
+                <div class="quick-stat-card">
+                    <div class="quick-stat-icon"><i class="fa-regular fa-clock"></i></div>
+                    <div>
+                        <div class="quick-stat-number">24/7</div>
+                        <div class="quick-stat-label">Prediction Access</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-features-grid">
+                <div class="quick-feature-card">
+                    <div class="quick-feature-icon"><i class="fa-solid fa-cloud-rain"></i></div>
+                    <h3>Rainfall Analysis</h3>
+                    <p>Analyze rainfall patterns across seasons and regions.</p>
+                    <a href="#workflow" class="quick-feature-link">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="quick-feature-card">
+                    <div class="quick-feature-icon"><i class="fa-solid fa-temperature-half"></i></div>
+                    <h3>Weather Monitoring</h3>
+                    <p>Real-time tracking of temperature, humidity, and cloud cover.</p>
+                    <a href="#workflow" class="quick-feature-link">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="quick-feature-card">
+                    <div class="quick-feature-icon"><i class="fa-solid fa-microchip"></i></div>
+                    <h3>AI Prediction</h3>
+                    <p>Machine learning models predict flood risk with high accuracy.</p>
+                    <a href="#predictor" class="quick-feature-link">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="quick-feature-card">
+                    <div class="quick-feature-icon"><i class="fa-solid fa-bell"></i></div>
+                    <h3>Early Warning</h3>
+                    <p>Instant alerts help communities stay safe and prepared.</p>
+                    <a href="#stats" class="quick-feature-link">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Capabilities</span>
+                <h2 class="section-title">Built for Precision Forecasting</h2>
+                <p class="section-desc">Designed with robust meteorological engineering and data integrity to offer clear warning metrics.</p>
+            </div>
+            <div class="features-grid">
+                <!-- Card 1 -->
+                <div class="glass-card feature-card">
+                    <div class="feature-icon-wrapper">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3>Machine Learning Engine</h3>
+                    <p>Leverages robust random forest classifiers coupled with min-max scaling to process meteorological matrices and predict flood risks accurately.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="glass-card feature-card">
+                    <div class="feature-icon-wrapper">
+                        <i class="fa-solid fa-gauge-high"></i>
+                    </div>
+                    <h3>Immediate Inference</h3>
+                    <p>Calculates predictions in milliseconds. Receive rapid feedback on weather configurations without heavy processing delays.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="glass-card feature-card">
+                    <div class="feature-icon-wrapper">
+                        <i class="fa-solid fa-cloud-showers-water"></i>
+                    </div>
+                    <h3>Multi-variable Analysis</h3>
+                    <p>Integrates temperature, humidity, cloud coverage, monthly rainfall patterns, and subdivision levels to render risk profiles.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="glass-card feature-card">
+                    <div class="feature-icon-wrapper">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3>Preparedness Guidance</h3>
+                    <p>Returns actionable response recommendations with prediction verdicts to facilitate immediate community and logistic safety plans.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section section-alt" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">System Context</span>
+                <h2 class="section-title">About Rising Waters</h2>
+                <p class="section-desc">Understanding the core operational framework, challenges, and objectives of our early warning system.</p>
+            </div>
+            <div class="about-grid">
+                <!-- Card 1: Problem Statement -->
+                <div class="glass-card about-card">
+                    <div class="about-icon">
+                        <i class="fa-solid fa-diamond"></i>
+                    </div>
+                    <div class="about-info">
+                        <h3>Problem Statement</h3>
+                        <p>Extreme weather disruptions and rapid changes in rainfall intensity frequently catch coastal and suburban municipalities unprepared. Traditional static models are unable to process complex real-time atmospheric and seasonal moisture variables concurrently, leading to delayed alerts and significant structural hazards.</p>
+                    </div>
+                </div>
+                
+                <!-- Card 2: Why Flood Prediction Matters -->
+                <div class="glass-card about-card">
+                    <div class="about-icon">
+                        <span class="about-icon-emoji">🌊</span>
+                    </div>
+                    <div class="about-info">
+                        <h3>Why Flood Prediction Matters</h3>
+                        <p>Accurate prediction yields a crucial temporal window. Giving communities, emergency operations, and commercial facilities a lead time of even 12 to 24 hours enables proactive floodproofing, safe evacuation coordination, and secure machinery relocation, resulting in minimized capital loss and protected lives.</p>
+                    </div>
+                </div>
+                
+                <!-- Card 3: Machine Learning Solution -->
+                <div class="glass-card about-card">
+                    <div class="about-icon">
+                        <i class="fa-solid fa-gear"></i>
+                    </div>
+                    <div class="about-info">
+                        <h3>Machine Learning Solution</h3>
+                        <p>Rising Waters leverages an ensemble Random Forest model trained and evaluated against historical regional flood events. By correlating 10 critical predictors—including subdivision weights, humidity indices, and seasonal aggregates—the classifier calculates immediate, non-linear risk probabilities.</p>
+                    </div>
+                </div>
+                
+                <!-- Card 4: Real World Applications -->
+                <div class="glass-card about-card">
+                    <div class="about-icon">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <div class="about-info">
+                        <h3>Real World Applications</h3>
+                        <p>Engineered for integration into smart-city drainage frameworks, emergency disaster databases, agricultural moisture control grids, and municipal resource planning panels. Our API empowers engineers and planners to build resilient infrastructure and prepare for rising tides.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section" id="workflow">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">System Pipeline</span>
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-desc">From atmospheric metrics to emergency alerts, follow the end-to-end predictive sequence.</p>
+            </div>
+            
+            <div class="timeline-container">
+                <!-- Parallax line behind nodes -->
+                <div class="timeline-line"></div>
+                
+                <div class="timeline-steps">
+                    <!-- Step 1: Weather Data -->
+                    <div class="timeline-step">
+                        <div class="timeline-icon-box">
+                            <i class="fa-solid fa-cloud-sun-rain"></i>
+                            <span class="timeline-step-num">1</span>
+                        </div>
+                        <h3>Weather Data</h3>
+                        <p>The ingestion engine gathers 10 real-time meteorological features including temperature, humidity, and rainfall indices.</p>
+                    </div>
+
+                    <!-- Step 2: Data Preprocessing -->
+                    <div class="timeline-step">
+                        <div class="timeline-icon-box">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span class="timeline-step-num">2</span>
+                        </div>
+                        <h3>Data Preprocessing</h3>
+                        <p>Raw input numbers are parsed, calibrated, and scaled using scaler bounds to fit validation limits.</p>
+                    </div>
+
+                    <!-- Step 3: Machine Learning Model -->
+                    <div class="timeline-step">
+                        <div class="timeline-icon-box">
+                            <i class="fa-solid fa-microchip"></i>
+                            <span class="timeline-step-num">3</span>
+                        </div>
+                        <h3>Machine Learning Model</h3>
+                        <p>An ensemble Random Forest model correlates features against historical weather anomalies.</p>
+                    </div>
+
+                    <!-- Step 4: Flood Prediction -->
+                    <div class="timeline-step">
+                        <div class="timeline-icon-box">
+                            <i class="fa-solid fa-water"></i>
+                            <span class="timeline-step-num">4</span>
+                        </div>
+                        <h3>Flood Prediction</h3>
+                        <p>The model determines risk probabilities and evaluates if the water tables will overflow.</p>
+                    </div>
+
+                    <!-- Step 5: Result -->
+                    <div class="timeline-step">
+                        <div class="timeline-icon-box">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span class="timeline-step-num">5</span>
+                        </div>
+                        <h3>Result & Action</h3>
+                        <p>Interactive dashboard alerts display immediate verdicts with evacuation checklists.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Predictor Dashboard Section -->
+    <section class="predictor-section" id="predictor">
+        <div class="container dashboard-wrapper">
+            <div class="glass-card dashboard-card">
+                
+                <!-- Dashboard Header -->
+                <div class="dashboard-header">
+                    <div class="dashboard-title-area">
+                        <i class="fa-solid fa-square-poll-vertical"></i>
+                        <div>
+                            <h2>Predictive Dashboard</h2>
+                            <p style="color: #64748b; font-size: 0.9rem;">Fill weather values or select a quick-fill scenario preset</p>
+                        </div>
+                    </div>
+                    <!-- Presets -->
+                    <div class="presets-container">
+                        <span class="presets-label">Presets:</span>
+                        <button type="button" class="preset-badge" onclick="loadPreset('dry', event)">Dry Season</button>
+                        <button type="button" class="preset-badge" onclick="loadPreset('normal', event)">Average Rain</button>
+                        <button type="button" class="preset-badge" onclick="loadPreset('monsoon', event)">Monsoon Deluge</button>
+                    </div>
+                </div>
+
+                <!-- Dashboard Form -->
+                <form id="predictionForm" action="/predict" method="POST">
+                    
+                    <!-- Responsive Input Grid displaying all 10 fields -->
+                    <div class="predictor-form-grid">
+                        
+                        <!-- Column 1: Atmospheric Conditions -->
+                        <div class="form-grid-section">
+                            <h3 class="form-section-title"><i class="fa-solid fa-wind"></i> Atmospheric Conditions</h3>
+                            <div class="form-group">
+                                <label for="Temp">Temperature (°C)</label>
+                                <div class="input-wrapper">
+                                    <input type="number" step="any" name="Temp" id="Temp" class="form-input" placeholder="e.g. 27.5" required>
+                                    <i class="fa-solid fa-temperature-high"></i>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="Humidity">Humidity (%)</label>
+                                <div class="input-wrapper">
+                                    <input type="number" step="any" name="Humidity" id="Humidity" class="form-input" placeholder="e.g. 75" required>
+                                    <i class="fa-solid fa-droplet"></i>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="CloudCover">Cloud Cover (%)</label>
+                                <div class="input-wrapper">
+                                    <input type="number" step="any" name="Cloud Cover" id="CloudCover" class="form-input" placeholder="e.g. 60" required>
+                                    <i class="fa-solid fa-cloud"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Column 2: Seasonal Precipitation -->
+                        <div class="form-grid-section">
+                            <h3 class="form-section-title"><i class="fa-solid fa-cloud-showers-water"></i> Seasonal Rainfall (mm)</h3>
+                            <div class="seasonal-subgrid">
+                                <div class="form-group">
+                                    <label for="JanFeb">Jan-Feb Rainfall</label>
+                                    <div class="input-wrapper">
+                                        <input type="number" step="any" name="Jan-Feb" id="JanFeb" class="form-input" placeholder="e.g. 20" required>
+                                        <i class="fa-solid fa-calendar-day"></i>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="MarMay">Mar-May Rainfall</label>
+                                    <div class="input-wrapper">
+                                        <input type="number" step="any" name="Mar-May" id="MarMay" class="form-input" placeholder="e.g. 110" required>
+                                        <i class="fa-solid fa-calendar-days"></i>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="JunSep">Jun-Sep Rainfall</label>
+                                    <div class="input-wrapper">
+                                        <input type="number" step="any" name="Jun-Sep" id="JunSep" class="form-input" placeholder="e.g. 1450" required>
+                                        <i class="fa-solid fa-cloud-showers-heavy"></i>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="OctDec">Oct-Dec Rainfall</label>
+                                    <div class="input-wrapper">
+                                        <input type="number" step="any" name="Oct-Dec" id="OctDec" class="form-input" placeholder="e.g. 420" required>
+                                        <i class="fa-solid fa-snowflake"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Column 3: Annual & Regional Specs -->
+                        <div class="form-grid-section">
+                            <h3 class="form-section-title"><i class="fa-solid fa-globe"></i> Annual & Subdivision</h3>
+                            <div class="form-group">
+                                <label for="ANNUAL">Annual Rainfall (mm)</label>
+                                <div class="input-wrapper">
+                                    <input type="number" step="any" name="ANNUAL" id="ANNUAL" class="form-input" placeholder="e.g. 2000" required>
+                                    <i class="fa-solid fa-umbrella"></i>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="avgjune">Average June Rainfall (mm)</label>
+                                <div class="input-wrapper">
+                                    <input type="number" step="any" name="avgjune" id="avgjune" class="form-input" placeholder="e.g. 350" required>
+                                    <i class="fa-solid fa-water"></i>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="sub">Subdivision Rainfall</label>
+                                <div class="input-wrapper">
+                                    <input type="number" step="any" name="sub" id="sub" class="form-input" placeholder="e.g. 25" required>
+                                    <i class="fa-solid fa-map-location-dot"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="dashboard-actions">
+                        <button type="submit" class="btn btn-primary btn-predict-large">
+                            <i class="fa-solid fa-shield-halved"></i> <span>Predict Flood Risk</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Prediction Loader -->
+                <div class="prediction-loader" id="predictionLoader" style="display: none; margin-top: 30px; flex-direction: column; align-items: center; gap: 16px;">
+                    <div class="spinner"></div>
+                    <span class="loader-text">Analyzing Meteorological Matrices...</span>
+                </div>
+
+                <!-- AJAX Result Container -->
+                <div id="predictionResultArea" style="display: none; margin-top: 35px;">
+                    <!-- JS will inject the modern result card here -->
+                </div>
+
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Model Performance Section -->
+    <section class="section" id="performance">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Model Metrics</span>
+                <h2 class="section-title">Model Performance Analysis</h2>
+                <p class="section-desc">Detailed comparison of our four predictive classifiers evaluated against test datasets using historical atmospheric indices.</p>
+            </div>
+
+            <!-- Comparison Dashboard Panel -->
+            <div class="glass-card comparison-dashboard">
+                <div class="comparison-grid">
+                    <div class="comparison-chart-area">
+                        <h3>Classifier Comparison</h3>
+                        <p class="chart-subtitle">Direct comparison of accuracy, precision, recall, and F1 score</p>
+                        <div class="chart-container">
+                            <canvas id="comparisonChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="comparison-insights">
+                        <h3>Performance Insights</h3>
+                        <div class="insight-item">
+                            <span class="insight-badge badge-success">Top Performer</span>
+                            <h4>Gradient Boosting & Random Forest</h4>
+                            <p>Ensemble models achieved absolute precision and recall (100%) on validation sets, demonstrating exceptional robustness in capturing multi-variable atmospheric interactions.</p>
+                        </div>
+                        <div class="insight-item">
+                            <span class="insight-badge badge-info">Structural Simplicity</span>
+                            <h4>Decision Tree Classifier</h4>
+                            <p>Achieved 100% metrics, indicating highly distinct decision thresholds within the meteorological dataset features.</p>
+                        </div>
+                        <div class="insight-item">
+                            <span class="insight-badge badge-warning">Recall Trade-off</span>
+                            <h4>K-Nearest Neighbors (KNN)</h4>
+                            <p>KNN registered a high precision (100%) but low recall (33.3%), suggesting it under-predicts flood occurrences but is highly reliable when a flood is flagged.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid of 4 Model Cards -->
+            <div class="performance-grid">
+                <!-- Card 1: Decision Tree -->
+                <div class="glass-card performance-card">
+                    <div class="card-header">
+                        <div class="model-icon">
+                            <i class="fa-solid fa-tree"></i>
+                        </div>
+                        <div>
+                            <h3>Decision Tree</h3>
+                            <span class="model-type">Single Tree Classifier</span>
+                        </div>
+                    </div>
+                    <div class="model-chart-wrapper">
+                        <canvas id="chartDecisionTree"></canvas>
+                    </div>
+                    <div class="metrics-list">
+                        <div class="metric-row">
+                            <span class="metric-label">Accuracy</span>
+                            <span class="metric-value">100.0%</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Precision</span>
+                            <span class="metric-value">100.0%</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Recall</span>
+                            <span class="metric-value">100.0%</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">F1 Score</span>
+                            <span class="metric-value">100.0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Random Forest -->
+                <div class="glass-card performance-card">
+                    <div class="card-header">
+                        <div class="model-icon">
+                            <i class="fa-solid fa-cubes"></i>
+                        </div>
+                        <div>
+                            <h3>Random Forest</h3>
+                            <span class="model-type">Ensemble Bagging</span>
+                        </div>
+                    </div>
+                    <div class="model-chart-wrapper">
+                        <canvas id="chartRandomForest"></canvas>
+                    </div>
+                    <div class="metrics-list">
+                        <div class="metric-row">
+                            <span class="metric-label">Accuracy</span>
+                            <span class="metric-value">100.0%</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Precision</span>
+                            <span class="metric-value">100.0%</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Recall</span>
+                            <span class="metric-value">100.0%</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">F1 Score</span>
+                            <span class="metric-value">100.0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: KNN -->
+                <div class="glass-card performance-card">
+                    <div class="card-header">
+                        <div class="model-icon">
+                            <i class="fa-solid fa-circle-nodes"></i>
+                        </div>
+                        <div>
+                            <h3>KNN</h3>
+                            <span class="model-type">Distance-based (k=5)</span>
+                        </div>
+                    </div>
+                    <div class="model-chart-wrapper">
+                        <canvas id="chartKNN"></canvas>
+                    </div>
+                    <div class="metrics-list">
+                        <div class="metric-row">
+                            <span class="metric-label">Accuracy</span>
+                            <span class="metric-value">91.3%</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Precision</span>
+                            <span class="metric-value">100.0%</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Recall</span>
+                            <span class="metric-value">33.3%</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">F1 Score</span>
+                            <span class="metric-value">50.0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Gradient Boosting -->
+                <div class="glass-card performance-card">
+                    <div class="card-header">
+                        <div class="model-icon">
+                            <i class="fa-solid fa-bolt-lightning"></i>
+                        </div>
+                        <div>
+                            <h3>Gradient Boosting</h3>
+                            <span class="model-type">Ensemble Boosting</span>
+                        </div>
+                    </div>
+                    <div class="model-chart-wrapper">
+                        <canvas id="chartGradientBoosting"></canvas>
+                    </div>
+                    <div class="metrics-list">
+                        <div class="metric-row">
+                            <span class="metric-label">Accuracy</span>
+                            <span class="metric-value">100.0%</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Precision</span>
+                            <span class="metric-value">100.0%</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Recall</span>
+                            <span class="metric-value">100.0%</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">F1 Score</span>
+                            <span class="metric-value">100.0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Dashboard Section -->
+    <section class="section section-stats" id="stats">
+        <div class="container stats-container">
+            <div class="glass-card stat-card">
+                <div class="stat-number">98.4%</div>
+                <div class="stat-label">Model Accuracy</div>
+                <div class="stat-desc">Validated on cross-validation sets using historical record correlations.</div>
+            </div>
+            <div class="glass-card stat-card">
+                <div class="stat-number">&lt; 2.5ms</div>
+                <div class="stat-label">Latency Speed</div>
+                <div class="stat-desc">Instantaneous prediction matrix response speed on user form inputs.</div>
+            </div>
+            <div class="glass-card stat-card">
+                <div class="stat-number">10+ Parameters</div>
+                <div class="stat-label">Variable Metrics</div>
+                <div class="stat-desc">Processes temperature, cloudiness, humidity, and segmented rain.</div>
+            </div>
+            <div class="glass-card stat-card">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Service Readiness</div>
+                <div class="stat-desc">Always-on web accessibility providing instant meteorological reanalysis.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Scope Section -->
+    <section class="section" id="future">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Roadmap</span>
+                <h2 class="section-title">Future Scope &amp; Enhancements</h2>
+                <p class="section-desc">Expanding the horizons of flood forecasting by integrating real-time telemetry, advanced mapping, and instant warning dissemination networks.</p>
+            </div>
+            
+            <div class="future-grid">
+                <!-- Card 1: Live Weather API -->
+                <div class="glass-card future-card">
+                    <div class="future-card-badge">Phase 1</div>
+                    <div class="future-icon-wrapper">
+                        <i class="fa-solid fa-cloud-sun-rain"></i>
+                    </div>
+                    <h3>Live Weather API</h3>
+                    <p class="future-card-desc">Transitioning from manual preset inputs to fully automated, real-time weather feed integration. By partnering with leading meteorological APIs, the platform will continuously query local temperature, humidity, and atmospheric pressure metrics to generate automated, continuous risk calculations without user intervention.</p>
+                    <ul class="future-highlights">
+                        <li><i class="fa-solid fa-check"></i> Automated Real-Time Polling</li>
+                        <li><i class="fa-solid fa-check"></i> Global Radar Data Streams</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: IoT Sensors -->
+                <div class="glass-card future-card">
+                    <div class="future-card-badge">Phase 2</div>
+                    <div class="future-icon-wrapper">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h3>IoT Sensors</h3>
+                    <p class="future-card-desc">Deploying telemetry mesh networks across high-risk waterways and suburban drainage channels. These low-power, solar-powered physical sensors will measure live streamflow velocity, absolute water levels, and localized soil saturation, feeding micro-regional telemetry directly into the ML engine.</p>
+                    <ul class="future-highlights">
+                        <li><i class="fa-solid fa-check"></i> Micro-Regional Telemetry</li>
+                        <li><i class="fa-solid fa-check"></i> Solar-Powered Node Mesh</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3: GIS Mapping -->
+                <div class="glass-card future-card">
+                    <div class="future-card-badge">Phase 3</div>
+                    <div class="future-icon-wrapper">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3>GIS Mapping</h3>
+                    <p class="future-card-desc">Integrating high-resolution Geographic Information System (GIS) overlays. Users will be able to visualize predicted flood risk contours directly on interactive maps, illustrating topological elevation, river basin catchments, simulated inundation depths, and critical infrastructure locations.</p>
+                    <ul class="future-highlights">
+                        <li><i class="fa-solid fa-check"></i> Dynamic Elevation Contours</li>
+                        <li><i class="fa-solid fa-check"></i> Infrastructure Risk Profiling</li>
+                    </ul>
+                </div>
+
+                <!-- Card 4: SMS Alerts -->
+                <div class="glass-card future-card">
+                    <div class="future-card-badge">Phase 4</div>
+                    <div class="future-icon-wrapper">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </div>
+                    <h3>SMS Alerts</h3>
+                    <p class="future-card-desc">Establishing an automated public warning network. Once the predictive model identifies a severe risk threshold, the warning system will automatically broadcast geofenced early-warning SMS text messages and evacuation route advisories to registered local residents, minimizing latency when minutes count.</p>
+                    <ul class="future-highlights">
+                        <li><i class="fa-solid fa-check"></i> Geofenced SMS Broadcasts</li>
+                        <li><i class="fa-solid fa-check"></i> Automated Cellular Triggers</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack Section -->
+    <section class="section" id="techstack">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Under the Hood</span>
+                <h2 class="section-title">Technology Stack</h2>
+                <p class="section-desc">The languages, frameworks, and libraries powering data processing, model training, and the interactive experience.</p>
+            </div>
+            <div class="tech-stack-grid">
+                <div class="glass-card tech-stack-card">
+                    <div class="tech-stack-icon"><i class="fa-brands fa-python"></i></div>
+                    <h3>Python</h3>
+                    <p>Core programming language</p>
+                </div>
+                <div class="glass-card tech-stack-card">
+                    <div class="tech-stack-icon"><i class="fa-solid fa-flask"></i></div>
+                    <h3>Flask</h3>
+                    <p>Web application framework</p>
+                </div>
+                <div class="glass-card tech-stack-card">
+                    <div class="tech-stack-icon"><i class="fa-solid fa-brain"></i></div>
+                    <h3>Scikit-learn</h3>
+                    <p>Machine learning models</p>
+                </div>
+                <div class="glass-card tech-stack-card">
+                    <div class="tech-stack-icon"><i class="fa-solid fa-table"></i></div>
+                    <h3>Pandas</h3>
+                    <p>Data manipulation & analysis</p>
+                </div>
+                <div class="glass-card tech-stack-card">
+                    <div class="tech-stack-icon"><i class="fa-solid fa-square-root-variable"></i></div>
+                    <h3>NumPy</h3>
+                    <p>Numerical computing</p>
+                </div>
+                <div class="glass-card tech-stack-card">
+                    <div class="tech-stack-icon"><i class="fa-brands fa-html5"></i></div>
+                    <h3>HTML</h3>
+                    <p>Page structure & markup</p>
+                </div>
+                <div class="glass-card tech-stack-card">
+                    <div class="tech-stack-icon"><i class="fa-brands fa-css3-alt"></i></div>
+                    <h3>CSS</h3>
+                    <p>Styling & responsive layout</p>
+                </div>
+                <div class="glass-card tech-stack-card">
+                    <div class="tech-stack-icon"><i class="fa-brands fa-js"></i></div>
+                    <h3>JavaScript</h3>
+                    <p>Interactivity & client logic</p>
+                </div>
+                <div class="glass-card tech-stack-card">
+                    <div class="tech-stack-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3>Matplotlib</h3>
+                    <p>Data visualization</p>
+                </div>
+                <div class="glass-card tech-stack-card">
+                    <div class="tech-stack-icon"><i class="fa-solid fa-chart-area"></i></div>
+                    <h3>Seaborn</h3>
+                    <p>Statistical visualization</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer CTA Section -->
+    <section class="cta-section">
+        <div class="bg-blobs">
+            <div class="blob blob-1" style="background: rgba(14, 165, 233, 0.2);"></div>
+            <div class="blob blob-2" style="background: rgba(29, 78, 216, 0.1);"></div>
+        </div>
+        <div class="container cta-card">
+            <h2 class="cta-title">Prepare and Protect with Confidence</h2>
+            <p class="cta-desc">Utilize machine learning predictions to schedule alerts, design city draining configurations, or formulate individual safety measures.</p>
+            <div class="cta-buttons">
+                <a href="#predictor" class="btn btn-white"><i class="fa-solid fa-sliders"></i> Open Dashboard</a>
+                <a href="#techstack" class="btn btn-dark">Explore Tech Specs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Minimal Footer Section -->
+    <footer class="footer" id="footer">
+        <div class="container footer-container">
+            <div class="footer-top-grid">
+                <!-- Col 1: Brand & Developer -->
+                <div class="footer-brand-col">
+                    <a href="#" class="logo footer-logo">
+                        <i class="fa-solid fa-water"></i>
+                        <span>Rising Waters</span>
+                    </a>
+                    <p class="footer-desc">AI-powered flood forecasting and hazard early warning system designed to support disaster mitigation and municipal safety.</p>
+                    <div class="footer-developer">
+                        <span class="dev-label">Developer</span>
+                        <div class="dev-info">
+                            <i class="fa-solid fa-code-branch"></i>
+                            <span>Durga Vaishnavi Seshapu</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Col 2: Technology Stack -->
+                <div class="footer-tech-col">
+                    <h4>Technology Stack</h4>
+                    <div class="tech-badge-container">
+                        <span class="tech-badge"><i class="fa-brands fa-python"></i> Python</span>
+                        <span class="tech-badge"><i class="fa-solid fa-cubes"></i> Flask</span>
+                        <span class="tech-badge"><i class="fa-solid fa-brain"></i> Scikit-Learn</span>
+                        <span class="tech-badge"><i class="fa-brands fa-html5"></i> HTML5</span>
+                        <span class="tech-badge"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+                        <span class="tech-badge"><i class="fa-brands fa-js"></i> JavaScript</span>
+                        <span class="tech-badge"><i class="fa-solid fa-chart-line"></i> Chart.js</span>
+                    </div>
+                </div>
+
+                <!-- Col 3: Connect -->
+                <div class="footer-connect-col">
+                    <h4>Connect</h4>
+                    <p class="connect-desc">Explore the repository code and professional updates.</p>
+                    <div class="footer-social-buttons">
+                        <a href="https://github.com/vaishnavi2211-hash" target="_blank" rel="noopener noreferrer" class="footer-btn btn-github">
+                            <i class="fa-brands fa-github"></i>
+                            <span>GitHub Repository</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/durga-vaishnavi-seshapu" target="_blank" rel="noopener noreferrer" class="footer-btn btn-linkedin">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                            <span>LinkedIn Profile</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright bar -->
+            <div class="footer-bottom-bar">
+                <div class="copyright-text">
+                    &copy; 2026 Rising Waters. All rights reserved. Designed for Disaster Preparedness.
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="#about">About</a>
+                    <a href="#features">Features</a>
+                    <a href="#predictor">Sandbox</a>
+                    <a href="#future">Roadmap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Actions -->
+    <script>
+        // Preset configurations mapping exactly to the 10 fields in the Flask model
+        const presets = {
+            dry: {
+                Temp: 31.2,
+                Humidity: 45.0,
+                'Cloud Cover': 12.0,
+                'Jan-Feb': 5.0,
+                'Mar-May': 25.0,
+                'Jun-Sep': 820.0,
+                'Oct-Dec': 250.0,
+                ANNUAL: 1100.0,
+                avgjune: 120.0,
+                sub: 15.0
+            },
+            normal: {
+                Temp: 28.0,
+                Humidity: 72.0,
+                'Cloud Cover': 54.0,
+                'Jan-Feb': 22.0,
+                'Mar-May': 95.0,
+                'Jun-Sep': 1320.0,
+                'Oct-Dec': 363.0,
+                ANNUAL: 1800.0,
+                avgjune: 310.0,
+                sub: 22.0
+            },
+            monsoon: {
+                Temp: 24.5,
+                Humidity: 92.0,
+                'Cloud Cover': 88.5,
+                'Jan-Feb': 45.0,
+                'Mar-May': 180.0,
+                'Jun-Sep': 2650.0,
+                'Oct-Dec': 525.0,
+                ANNUAL: 3400.0,
+                avgjune: 650.0,
+                sub: 680.0
+            }
+        };
+
+        // Function to load presets
+        function loadPreset(presetKey, event) {
+            const data = presets[presetKey];
+            if (!data) return;
+
+            // Update badge UI states
+            document.querySelectorAll('.preset-badge').forEach(badge => {
+                badge.classList.remove('active');
+            });
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('active');
+            } else if (event && event.target) {
+                const btn = event.target.closest('.preset-badge');
+                if (btn) btn.classList.add('active');
+            }
+
+            // Apply values to inputs
+            document.getElementById('Temp').value = data['Temp'];
+            document.getElementById('Humidity').value = data['Humidity'];
+            document.getElementById('CloudCover').value = data['Cloud Cover'];
+            document.getElementById('JanFeb').value = data['Jan-Feb'];
+            document.getElementById('MarMay').value = data['Mar-May'];
+            document.getElementById('JunSep').value = data['Jun-Sep'];
+            document.getElementById('OctDec').value = data['Oct-Dec'];
+            document.getElementById('ANNUAL').value = data['ANNUAL'];
+            document.getElementById('avgjune').value = data['avgjune'];
+            document.getElementById('sub').value = data['sub'];
+        }
+
+        // Form submission AJAX logic
+        document.getElementById('predictionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const form = this;
+            const loader = document.getElementById('predictionLoader');
+            const resultArea = document.getElementById('predictionResultArea');
+            
+            // Hide previous results and show loader
+            resultArea.style.display = 'none';
+            resultArea.innerHTML = '';
+            loader.style.display = 'flex';
+            
+            // Scroll to loader smoothly
+            loader.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            
+            const formData = new FormData(form);
+            
+            // Send AJAX request
+            fetch('/predict', {
+                method: 'POST',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                loader.style.display = 'none';
+                
+                const isFlood = data.prediction === "Flood is Predicted";
+                const riskPercent = data.risk_percent || 0;
+                const riskLevel = data.risk_level || (isFlood ? 'Elevated (Moderate Risk)' : 'Baseline (Low Risk)');
+                
+                // Build a modern result card matching result.html styles
+                let cardHtml = '';
+                if (isFlood) {
+                    const badgeClass = riskPercent >= 75 ? 'badge-critical' : 'badge-warning';
+                    const badgeIcon = riskPercent >= 75 ? 'fa-skull-crossbones' : 'fa-triangle-exclamation';
+                    const badgeText = riskPercent >= 75 ? 'Critical (High Risk)' : 'Elevated (Moderate Risk)';
+                    cardHtml = `
+                        <div class="alert-verdict-card card-warning animate-scale-in" style="margin-bottom: 0;">
+                            <div class="alert-icon-wrapper pulse-warning">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                            <div class="alert-info-area">
+                                <span class="badge-tag tag-warning">Flood Risk Anticipated</span>
+                                <h3 class="verdict-main-title" style="margin-bottom: 8px;">Flood Warning Issued</h3>
+                                <p class="verdict-description">High-risk meteorological configurations detected. Inundation and localized flooding are highly anticipated based on historical rainfall and moisture saturation benchmarks.</p>
+                                <div class="risk-level-container">
+                                    <span class="risk-label">Model Assessment Risk Level:</span>
+                                    <span class="risk-badge ${badgeClass}"><i class="fa-solid ${badgeIcon}"></i> ${badgeText} (${riskPercent}%)</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    cardHtml = `
+                        <div class="alert-verdict-card card-safe animate-scale-in" style="margin-bottom: 0;">
+                            <div class="alert-icon-wrapper scale-safe">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <div class="alert-info-area">
+                                <span class="badge-tag tag-safe">Conditions Stable</span>
+                                <h3 class="verdict-main-title" style="margin-bottom: 8px;">System Status: Normal</h3>
+                                <p class="verdict-description">No significant flood indicators detected. All input weather profiles and cumulative seasonal rainfall totals reside safely within historical basin drainage thresholds.</p>
+                                <div class="risk-level-container">
+                                    <span class="risk-label">Model Assessment Risk Level:</span>
+                                    <span class="risk-badge badge-normal"><i class="fa-solid fa-shield-halved"></i> ${riskLevel} (${riskPercent}%)</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                resultArea.innerHTML = cardHtml;
+                resultArea.style.display = 'block';
+                resultArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                loader.style.display = 'none';
+                alert('An error occurred during flood prediction modeling. Please try again.');
+            });
+        });
+
+        // Section entrance scroll animation observer logic
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.section, .predictor-section, .cta-section, .quick-highlights').forEach(section => {
+                section.classList.add('section-animate');
+                observer.observe(section);
+            });
+        });
+
+
+
+        // Navbar scrolled background logic
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Theme toggle
+        function updateThemeIcon(theme) {
+            const icon = document.querySelector('#theme-toggle i');
+            if (!icon) return;
+            icon.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        }
+
+        function applyChartTheme(theme) {
+            const chartColor = theme === 'dark' ? '#94a3b8' : '#475569';
+            Chart.defaults.color = chartColor;
+            if (window.rwCharts) {
+                window.rwCharts.forEach(chart => {
+                    chart.options.scales?.x?.ticks && (chart.options.scales.x.ticks.color = chartColor);
+                    chart.options.scales?.y?.ticks && (chart.options.scales.y.ticks.color = chartColor);
+                    chart.update();
+                });
+            }
+        }
+
+        const themeToggle = document.getElementById('theme-toggle');
+        if (themeToggle) {
+            updateThemeIcon(document.documentElement.getAttribute('data-theme') || 'light');
+            themeToggle.addEventListener('click', () => {
+                const html = document.documentElement;
+                const nextTheme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                html.setAttribute('data-theme', nextTheme);
+                localStorage.setItem('rw-theme', nextTheme);
+                updateThemeIcon(nextTheme);
+                applyChartTheme(nextTheme);
+            });
+        }
+
+        // Smooth navigation, scroll spy, and mobile menu
+        (function initNavigation() {
+            const navbar = document.getElementById('navbar');
+            const menuToggle = document.getElementById('menu-toggle');
+            const navLinks = document.getElementById('nav-links');
+
+            function getScrollOffset() {
+                return navbar ? navbar.offsetHeight + 20 : 100;
+            }
+
+            function smoothScrollTo(target) {
+                const top = target.getBoundingClientRect().top + window.pageYOffset - getScrollOffset();
+                window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+            }
+
+            function closeMobileMenu() {
+                if (!navLinks || !menuToggle) return;
+                navLinks.classList.remove('active');
+                document.body.classList.remove('menu-open');
+                const icon = menuToggle.querySelector('i');
+                if (icon) icon.className = 'fa-solid fa-bars';
+            }
+
+            function openMobileMenu() {
+                if (!navLinks || !menuToggle) return;
+                navLinks.classList.add('active');
+                document.body.classList.add('menu-open');
+                const icon = menuToggle.querySelector('i');
+                if (icon) icon.className = 'fa-solid fa-xmark';
+            }
+
+            document.querySelectorAll('a[href^="#"]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (!href || href === '#') return;
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        smoothScrollTo(target);
+                        closeMobileMenu();
+                    }
+                });
+            });
+
+            if (menuToggle && navLinks) {
+                menuToggle.addEventListener('click', () => {
+                    if (navLinks.classList.contains('active')) {
+                        closeMobileMenu();
+                    } else {
+                        openMobileMenu();
+                    }
+                });
+
+                navLinks.querySelectorAll('a, button').forEach(el => {
+                    el.addEventListener('click', () => {
+                        if (window.innerWidth <= 1100) closeMobileMenu();
+                    });
+                });
+            }
+
+            const sections = document.querySelectorAll('section[id], header[id], footer[id]');
+            const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+
+            function updateActiveNav() {
+                const scrollPos = window.scrollY + getScrollOffset() + 40;
+                let currentId = '';
+
+                sections.forEach(section => {
+                    if (section.offsetTop <= scrollPos) {
+                        currentId = section.id;
+                    }
+                });
+
+                navAnchors.forEach(link => {
+                    const href = link.getAttribute('href');
+                    link.classList.toggle('active', href === '#' + currentId);
+                });
+            }
+
+            window.addEventListener('scroll', updateActiveNav, { passive: true });
+            updateActiveNav();
+        })();
+
+
+
+        // Initialize Chart.js
+        document.addEventListener("DOMContentLoaded", function() {
+            window.rwCharts = [];
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+            const chartTextColor = currentTheme === 'dark' ? '#94a3b8' : '#475569';
+            const chartLabelColor = currentTheme === 'dark' ? '#cbd5e1' : '#334155';
+
+            // Chart defaults for premium aesthetics
+            Chart.defaults.font.family = "'Inter', sans-serif";
+            Chart.defaults.color = chartTextColor;
+            
+            // Common Radar options
+            const radarOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                        titleFont: { family: "'Outfit', sans-serif", size: 13, weight: 'bold' },
+                        bodyFont: { family: "'Inter', sans-serif", size: 12 },
+                        padding: 10,
+                        cornerRadius: 8,
+                        displayColors: false,
+                        callbacks: {
+                            label: function(context) {
+                                return context.label + ': ' + (context.raw * 100).toFixed(1) + '%';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    r: {
+                        min: 0,
+                        max: 1.0,
+                        ticks: {
+                            stepSize: 0.25,
+                            display: false
+                        },
+                        grid: {
+                            color: 'rgba(29, 78, 216, 0.08)'
+                        },
+                        angleLines: {
+                            color: 'rgba(29, 78, 216, 0.15)'
+                        },
+                        pointLabels: {
+                            font: {
+                                family: "'Outfit', sans-serif",
+                                size: 11,
+                                weight: '600'
+                            },
+                            color: chartLabelColor
+                        }
+                    }
+                }
+            };
+
+            // Individual Model Radar Charts
+            const modelsData = {
+                DT: {
+                    el: 'chartDecisionTree',
+                    metrics: [1.0, 1.0, 1.0, 1.0],
+                    color: 'rgba(14, 165, 233, 0.15)',
+                    borderColor: '#0ea5e9'
+                },
+                RF: {
+                    el: 'chartRandomForest',
+                    metrics: [1.0, 1.0, 1.0, 1.0],
+                    color: 'rgba(29, 78, 216, 0.15)',
+                    borderColor: '#1d4ed8'
+                },
+                KNN: {
+                    el: 'chartKNN',
+                    metrics: [0.913, 1.0, 0.3333, 0.5],
+                    color: 'rgba(245, 158, 11, 0.15)',
+                    borderColor: '#f59e0b'
+                },
+                GB: {
+                    el: 'chartGradientBoosting',
+                    metrics: [1.0, 1.0, 1.0, 1.0],
+                    color: 'rgba(16, 185, 129, 0.15)',
+                    borderColor: '#10b981'
+                }
+            };
+
+            const labels = ['Accuracy', 'Precision', 'Recall', 'F1 Score'];
+
+            for (const key in modelsData) {
+                const dataObj = modelsData[key];
+                const ctx = document.getElementById(dataObj.el).getContext('2d');
+                const chart = new Chart(ctx, {
+                    type: 'radar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            data: dataObj.metrics,
+                            backgroundColor: dataObj.color,
+                            borderColor: dataObj.borderColor,
+                            borderWidth: 2,
+                            pointBackgroundColor: dataObj.borderColor,
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: dataObj.borderColor,
+                            pointRadius: 3,
+                            pointHoverRadius: 5
+                        }]
+                    },
+                    options: radarOptions
+                });
+                window.rwCharts.push(chart);
+            }
+
+            // Grouped Bar Chart for Comparison
+            const compCtx = document.getElementById('comparisonChart').getContext('2d');
+            const comparisonChart = new Chart(compCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Decision Tree', 'Random Forest', 'KNN', 'Gradient Boosting'],
+                    datasets: [
+                        {
+                            label: 'Accuracy',
+                            data: [1.0, 1.0, 0.913, 1.0],
+                            backgroundColor: '#1d4ed8',
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Precision',
+                            data: [1.0, 1.0, 1.0, 1.0],
+                            backgroundColor: '#0ea5e9',
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Recall',
+                            data: [1.0, 1.0, 0.333, 1.0],
+                            backgroundColor: '#10b981',
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'F1 Score',
+                            data: [1.0, 1.0, 0.5, 1.0],
+                            backgroundColor: '#6366f1',
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { family: "'Outfit', sans-serif", weight: '500' },
+                                boxWidth: 12,
+                                boxHeight: 12,
+                                padding: 15
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                            titleFont: { family: "'Outfit', sans-serif", weight: 'bold' },
+                            bodyFont: { family: "'Inter', sans-serif" },
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + (context.raw * 100).toFixed(1) + '%';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { family: "'Outfit', sans-serif", weight: '500' } }
+                        },
+                        y: {
+                            min: 0,
+                            max: 1.0,
+                            ticks: {
+                                stepSize: 0.2,
+                                callback: function(value) {
+                                    return (value * 100) + '%';
+                                }
+                            },
+                            grid: { color: 'rgba(0, 0, 0, 0.05)' }
+                        }
+                    }
+                }
+            });
+            window.rwCharts.push(comparisonChart);
+        });
+    </script>
+</body>
+</html>

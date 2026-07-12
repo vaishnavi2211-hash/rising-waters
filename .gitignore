@@ -1,0 +1,21 @@
+# Python virtual environment
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDEs and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# App logs and temp files
+*.log
+*.save
+*.pkl
+# Note: Keep model/transform.save and model/flood_model.pkl since they are part of the web application model assets.
+# We will explicitly add model/ and dataset/ as they are needed for the app.

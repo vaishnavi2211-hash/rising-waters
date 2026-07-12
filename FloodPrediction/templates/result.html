@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result — Rising Waters</title>
+    <meta name="description" content="Early Warning prediction result from the Rising Waters AI flood forecasting system.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        (function () {
+            var theme = localStorage.getItem('rw-theme') || 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+</head>
+<body class="result-page-body">
+
+    <!-- Background Blobs -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="container nav-container">
+            <a href="/" class="logo">
+                <i class="fa-solid fa-water"></i>
+                <span>Rising Waters</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="/#features">Features</a></li>
+                <li><a href="/#about">About</a></li>
+                <li><a href="/#performance">Performance</a></li>
+                <li><a href="#footer">Author</a></li>
+                <li>
+                    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </li>
+                <li><a href="/" class="nav-btn">Back to Simulator</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" id="menu-toggle" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Prediction Result Main Container -->
+    <main class="result-page-container">
+        <div class="container">
+            <div class="glass-card result-page-card animate-fade-in">
+                
+                <!-- Terminal Header -->
+                <div class="result-page-header">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <div>
+                        <h2>Prediction Verdict Terminal</h2>
+                        <p class="text-secondary">Machine learning core analysis validation output</p>
+                    </div>
+                </div>
+
+                <!-- Conditional Prediction Verdict State Card -->
+                {% if is_flood %}
+                <!-- RED WARNING CARD -->
+                <div class="alert-verdict-card card-warning animate-scale-in">
+                    <div class="alert-icon-wrapper pulse-warning">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div class="alert-info-area">
+                        <span class="badge-tag tag-warning">Flood Risk Anticipated</span>
+                        <h1 class="verdict-main-title">Flood Warning Issued</h1>
+                        <p class="verdict-description">High-risk meteorological configurations detected. Inundation and localized flooding are highly anticipated based on historical rainfall and moisture saturation benchmarks.</p>
+                        <div class="risk-level-container">
+                            <span class="risk-label">Model Assessment Risk Level:</span>
+                            <span class="risk-badge badge-critical"><i class="fa-solid fa-skull-crossbones"></i> Critical (High Risk)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RECOMMENDATIONS SECTION -->
+                <div class="recommendations-section animate-slide-up">
+                    <h3 class="rec-title"><i class="fa-solid fa-clipboard-list"></i> Tactical Emergency Recommendations</h3>
+                    <ul class="rec-list">
+                        <li>
+                            <i class="fa-solid fa-circle-exclamation text-danger"></i>
+                            <div>
+                                <strong>Secure Critical Evacuation Packs:</strong>
+                                <p>Assemble dry food supplies, fresh drinking water bottles, medications, and original identification documents immediately.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-exclamation text-danger"></i>
+                            <div>
+                                <strong>Relocate High-Value Assets:</strong>
+                                <p>Move vehicles, tools, generators, and heavy computing hardware to upper levels or secure dry warehouses.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-exclamation text-danger"></i>
+                            <div>
+                                <strong>Avoid High-Risk Drainage Areas:</strong>
+                                <p>Refrain from traveling through local subdivisions that display high moisture or historical runoff coefficients.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-exclamation text-danger"></i>
+                            <div>
+                                <strong>Monitor Regional Emergency Feeds:</strong>
+                                <p>Coordinate with smart-city drainage warnings and local civil defense alerts on emergency broadcasts.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                {% else %}
+                <!-- GREEN SAFE CARD -->
+                <div class="alert-verdict-card card-safe animate-scale-in">
+                    <div class="alert-icon-wrapper scale-safe">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div class="alert-info-area">
+                        <span class="badge-tag tag-safe">Baseline Conditions</span>
+                        <h1 class="verdict-main-title">System Status: Normal</h1>
+                        <p class="verdict-description">No significant flood indicators detected. All input weather profiles and cumulative seasonal rainfall totals reside safely within historical basin drainage thresholds.</p>
+                        <div class="risk-level-container">
+                            <span class="risk-label">Model Assessment Risk Level:</span>
+                            <span class="risk-badge badge-normal"><i class="fa-solid fa-shield-halved"></i> Baseline (Low Risk)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RECOMMENDATIONS SECTION -->
+                <div class="recommendations-section animate-slide-up">
+                    <h3 class="rec-title"><i class="fa-solid fa-circle-check"></i> Recommended Operational Measures</h3>
+                    <ul class="rec-list">
+                        <li>
+                            <i class="fa-solid fa-circle-check text-success"></i>
+                            <div>
+                                <strong>Maintain Normal Operations:</strong>
+                                <p>Atmospheric parameters correlate to safe local water table drainage. Community activities can continue uninterrupted.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check text-success"></i>
+                            <div>
+                                <strong>Periodic Infrastructure Clearings:</strong>
+                                <p>Schedule standard checkups on urban drainage pipes and keep surrounding storm gutters free of leaves and solid debris.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check text-success"></i>
+                            <div>
+                                <strong>Monitor Forecast Metrics Weekly:</strong>
+                                <p>Keep track of regional climate models and run forecasting simulations if massive weather depressions are anticipated.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                {% endif %}
+
+                <!-- INPUT SNAPSHOT GRID -->
+                <div class="inputs-snapshot-section animate-slide-up">
+                    <h3 class="rec-title"><i class="fa-solid fa-database"></i> Meteorological Input Data Snapshot</h3>
+                    <p class="snapshot-desc">The following parameters were processed by the Random Forest classifier model to produce the early warning prediction output.</p>
+                    <div class="snapshot-grid">
+                        <div class="snapshot-item">
+                            <span class="snap-label"><i class="fa-solid fa-temperature-high"></i> Temperature</span>
+                            <span class="snap-value">{{ inputs["Temp"] }} °C</span>
+                        </div>
+                        <div class="snapshot-item">
+                            <span class="snap-label"><i class="fa-solid fa-droplet"></i> Humidity</span>
+                            <span class="snap-value">{{ inputs["Humidity"] }} %</span>
+                        </div>
+                        <div class="snapshot-item">
+                            <span class="snap-label"><i class="fa-solid fa-cloud"></i> Cloud Cover</span>
+                            <span class="snap-value">{{ inputs["Cloud Cover"] }} %</span>
+                        </div>
+                        <div class="snapshot-item">
+                            <span class="snap-label"><i class="fa-solid fa-umbrella"></i> Annual Rainfall</span>
+                            <span class="snap-value">{{ inputs["ANNUAL"] }} mm</span>
+                        </div>
+                        <div class="snapshot-item">
+                            <span class="snap-label"><i class="fa-solid fa-calendar-day"></i> Jan-Feb Rainfall</span>
+                            <span class="snap-value">{{ inputs["Jan-Feb"] }} mm</span>
+                        </div>
+                        <div class="snapshot-item">
+                            <span class="snap-label"><i class="fa-solid fa-calendar-days"></i> Mar-May Rainfall</span>
+                            <span class="snap-value">{{ inputs["Mar-May"] }} mm</span>
+                        </div>
+                        <div class="snapshot-item">
+                            <span class="snap-label"><i class="fa-solid fa-cloud-showers-heavy"></i> Jun-Sep Rainfall</span>
+                            <span class="snap-value">{{ inputs["Jun-Sep"] }} mm</span>
+                        </div>
+                        <div class="snapshot-item">
+                            <span class="snap-label"><i class="fa-solid fa-snowflake"></i> Oct-Dec Rainfall</span>
+                            <span class="snap-value">{{ inputs["Oct-Dec"] }} mm</span>
+                        </div>
+                        <div class="snapshot-item">
+                            <span class="snap-label"><i class="fa-solid fa-water"></i> Avg June Rainfall</span>
+                            <span class="snap-value">{{ inputs["avgjune"] }} mm</span>
+                        </div>
+                        <div class="snapshot-item">
+                            <span class="snap-label"><i class="fa-solid fa-map-location-dot"></i> Subdivision Index</span>
+                            <span class="snap-value">{{ inputs["sub"] }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ACTION FOOTER BUTTONS -->
+                <div class="result-actions animate-slide-up">
+                    <a href="/#predictor" class="btn btn-primary"><i class="fa-solid fa-rotate-left"></i> Run Another Analysis</a>
+                    <a href="/#performance" class="btn btn-outline"><i class="fa-solid fa-chart-simple"></i> View Model Analytics</a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Premium Minimal Footer Section -->
+    <footer class="footer" id="footer">
+        <div class="container footer-container">
+            <div class="footer-top-grid">
+                <!-- Col 1: Brand & Developer -->
+                <div class="footer-brand-col">
+                    <a href="/" class="logo footer-logo">
+                        <i class="fa-solid fa-water"></i>
+                        <span>Rising Waters</span>
+                    </a>
+                    <p class="footer-desc">AI-powered flood forecasting and hazard early warning system designed to support disaster mitigation and municipal safety.</p>
+                    <div class="footer-developer">
+                        <span class="dev-label">Developer</span>
+                        <div class="dev-info">
+                            <i class="fa-solid fa-code-branch"></i>
+                            <span>Durga Vaishnavi Seshapu</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Col 2: Technology Stack -->
+                <div class="footer-tech-col">
+                    <h4>Technology Stack</h4>
+                    <div class="tech-badge-container">
+                        <span class="tech-badge"><i class="fa-brands fa-python"></i> Python</span>
+                        <span class="tech-badge"><i class="fa-solid fa-cubes"></i> Flask</span>
+                        <span class="tech-badge"><i class="fa-solid fa-brain"></i> Scikit-Learn</span>
+                        <span class="tech-badge"><i class="fa-brands fa-html5"></i> HTML5</span>
+                        <span class="tech-badge"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+                        <span class="tech-badge"><i class="fa-brands fa-js"></i> JavaScript</span>
+                        <span class="tech-badge"><i class="fa-solid fa-chart-line"></i> Chart.js</span>
+                    </div>
+                </div>
+
+                <!-- Col 3: Connect -->
+                <div class="footer-connect-col">
+                    <h4>Connect</h4>
+                    <p class="connect-desc">Explore the repository code and professional updates.</p>
+                    <div class="footer-social-buttons">
+                        <a href="https://github.com/vaishnavi2211-hash" target="_blank" rel="noopener noreferrer" class="footer-btn btn-github">
+                            <i class="fa-brands fa-github"></i>
+                            <span>GitHub Repository</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/durga-vaishnavi-seshapu" target="_blank" rel="noopener noreferrer" class="footer-btn btn-linkedin">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                            <span>LinkedIn Profile</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright bar -->
+            <div class="footer-bottom-bar">
+                <div class="copyright-text">
+                    &copy; 2026 Rising Waters. All rights reserved. Designed for Disaster Preparedness.
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="/#about">About</a>
+                    <a href="/#features">Features</a>
+                    <a href="/#predictor">Sandbox</a>
+                    <a href="/#future">Roadmap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function updateThemeIcon(theme) {
+            const icon = document.querySelector('#theme-toggle i');
+            if (!icon) return;
+            icon.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        }
+
+        const themeToggle = document.getElementById('theme-toggle');
+        if (themeToggle) {
+            updateThemeIcon(document.documentElement.getAttribute('data-theme') || 'light');
+            themeToggle.addEventListener('click', () => {
+                const html = document.documentElement;
+                const nextTheme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                html.setAttribute('data-theme', nextTheme);
+                localStorage.setItem('rw-theme', nextTheme);
+                updateThemeIcon(nextTheme);
+            });
+        }
+
+        (function initNavigation() {
+            const navbar = document.getElementById('navbar') || document.querySelector('.navbar');
+            const menuToggle = document.getElementById('menu-toggle');
+            const navLinks = document.getElementById('nav-links');
+
+            function getScrollOffset() {
+                return navbar ? navbar.offsetHeight + 20 : 100;
+            }
+
+            function closeMobileMenu() {
+                if (!navLinks || !menuToggle) return;
+                navLinks.classList.remove('active');
+                document.body.classList.remove('menu-open');
+                const icon = menuToggle.querySelector('i');
+                if (icon) icon.className = 'fa-solid fa-bars';
+            }
+
+            if (menuToggle && navLinks) {
+                menuToggle.addEventListener('click', () => {
+                    const isOpen = navLinks.classList.contains('active');
+                    navLinks.classList.toggle('active', !isOpen);
+                    document.body.classList.toggle('menu-open', !isOpen);
+                    const icon = menuToggle.querySelector('i');
+                    if (icon) icon.className = isOpen ? 'fa-solid fa-bars' : 'fa-solid fa-xmark';
+                });
+
+                navLinks.querySelectorAll('a, button').forEach(el => {
+                    el.addEventListener('click', () => {
+                        if (window.innerWidth <= 1100) closeMobileMenu();
+                    });
+                });
+            }
+
+            document.querySelectorAll('a[href*="#"]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (!href || !href.includes('#')) return;
+                    const hash = href.substring(href.indexOf('#'));
+                    if (hash === '#') return;
+                    const target = document.querySelector(hash);
+                    if (target && href.startsWith('#')) {
+                        e.preventDefault();
+                        const top = target.getBoundingClientRect().top + window.pageYOffset - getScrollOffset();
+                        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+                        closeMobileMenu();
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
