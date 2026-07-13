@@ -20,6 +20,14 @@
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
+    <style>
+        .cta-section .bg-blobs .blob-1 {
+            background: rgba(14, 165, 233, 0.2);
+        }
+        .cta-section .bg-blobs .blob-2 {
+            background: rgba(29, 78, 216, 0.1);
+        }
+    </style>
 </head>
 <body>
 
@@ -44,7 +52,7 @@
                 <li><a href="#performance">Performance</a></li>
                 <li><a href="#stats">Reliability</a></li>
                 <li><a href="#future">Future Scope</a></li>
-                <li><a href="#footer">Author</a></li>
+                <li><a href="#footer">Team</a></li>
                 <li>
                     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
                         <i class="fa-solid fa-moon"></i>
@@ -332,6 +340,12 @@
 
     <!-- Predictor Dashboard Section -->
     <section class="predictor-section" id="predictor">
+        <style>
+            .dashboard-subtitle {
+                color: #64748b;
+                font-size: 0.9rem;
+            }
+        </style>
         <div class="container dashboard-wrapper">
             <div class="glass-card dashboard-card">
                 
@@ -341,7 +355,7 @@
                         <i class="fa-solid fa-square-poll-vertical"></i>
                         <div>
                             <h2>Predictive Dashboard</h2>
-                            <p style="color: #64748b; font-size: 0.9rem;">Fill weather values or select a quick-fill scenario preset</p>
+                            <p class="dashboard-subtitle">Fill weather values or select a quick-fill scenario preset</p>
                         </div>
                     </div>
                     <!-- Presets -->
@@ -456,13 +470,13 @@
                 </form>
 
                 <!-- Prediction Loader -->
-                <div class="prediction-loader" id="predictionLoader" style="display: none; margin-top: 30px; flex-direction: column; align-items: center; gap: 16px;">
+                <div class="prediction-loader" id="predictionLoader">
                     <div class="spinner"></div>
                     <span class="loader-text">Analyzing Meteorological Matrices...</span>
                 </div>
 
                 <!-- AJAX Result Container -->
-                <div id="predictionResultArea" style="display: none; margin-top: 35px;">
+                <div id="predictionResultArea" class="prediction-result-area">
                     <!-- JS will inject the modern result card here -->
                 </div>
 
@@ -814,8 +828,8 @@
     <!-- Footer CTA Section -->
     <section class="cta-section">
         <div class="bg-blobs">
-            <div class="blob blob-1" style="background: rgba(14, 165, 233, 0.2);"></div>
-            <div class="blob blob-2" style="background: rgba(29, 78, 216, 0.1);"></div>
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
         </div>
         <div class="container cta-card">
             <h2 class="cta-title">Prepare and Protect with Confidence</h2>
@@ -839,10 +853,28 @@
                     </a>
                     <p class="footer-desc">AI-powered flood forecasting and hazard early warning system designed to support disaster mitigation and municipal safety.</p>
                     <div class="footer-developer">
-                        <span class="dev-label">Developer</span>
-                        <div class="dev-info">
-                            <i class="fa-solid fa-code-branch"></i>
-                            <span>Durga Vaishnavi Seshapu</span>
+                        <span class="dev-label">Developers</span>
+                        <div class="dev-list">
+                            <div class="dev-item">
+                                <i class="fa-solid fa-user"></i>
+                                <span>y. sai prasad</span>
+                            </div>
+                            <div class="dev-item">
+                                <i class="fa-solid fa-user"></i>
+                                <span>y.sai annapurna</span>
+                            </div>
+                            <div class="dev-item">
+                                <i class="fa-solid fa-user"></i>
+                                <span>v. harshitha</span>
+                            </div>
+                            <div class="dev-item">
+                                <i class="fa-solid fa-user"></i>
+                                <span>s. vaishnavi</span>
+                            </div>
+                            <div class="dev-item">
+                                <i class="fa-solid fa-user"></i>
+                                <span>E. shyam kumar</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -858,22 +890,6 @@
                         <span class="tech-badge"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
                         <span class="tech-badge"><i class="fa-brands fa-js"></i> JavaScript</span>
                         <span class="tech-badge"><i class="fa-solid fa-chart-line"></i> Chart.js</span>
-                    </div>
-                </div>
-
-                <!-- Col 3: Connect -->
-                <div class="footer-connect-col">
-                    <h4>Connect</h4>
-                    <p class="connect-desc">Explore the repository code and professional updates.</p>
-                    <div class="footer-social-buttons">
-                        <a href="https://github.com/vaishnavi2211-hash" target="_blank" rel="noopener noreferrer" class="footer-btn btn-github">
-                            <i class="fa-brands fa-github"></i>
-                            <span>GitHub Repository</span>
-                        </a>
-                        <a href="https://www.linkedin.com/in/durga-vaishnavi-seshapu" target="_blank" rel="noopener noreferrer" class="footer-btn btn-linkedin">
-                            <i class="fa-brands fa-linkedin-in"></i>
-                            <span>LinkedIn Profile</span>
-                        </a>
                     </div>
                 </div>
             </div>

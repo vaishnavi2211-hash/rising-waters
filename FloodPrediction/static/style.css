@@ -1681,7 +1681,7 @@ p {
 
 .footer-top-grid {
     display: grid;
-    grid-template-columns: 1.2fr 1.1fr 0.7fr;
+    grid-template-columns: 1.4fr 1fr;
     gap: 50px;
     margin-bottom: 50px;
 }
@@ -1728,6 +1728,29 @@ p {
 
 .dev-info i {
     color: var(--accent);
+}
+
+.dev-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.dev-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    font-weight: 500;
+}
+
+.dev-item i {
+    color: var(--accent);
+    font-size: 0.85rem;
+    width: 14px;
+    text-align: center;
 }
 
 .footer-tech-col h4,
