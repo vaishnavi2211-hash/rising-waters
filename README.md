@@ -38,6 +38,8 @@ The platform processes atmospheric and seasonal rainfall variables in real time 
 
 ---
 
+live demo:https://ai-flood-prediction-khaki.vercel.app/
+
 ##  My Contributions
 - Trained and optimized ML classifiers  
 - Developed Flask backend APIs  
